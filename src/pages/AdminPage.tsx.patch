@@ -1,0 +1,26 @@
+--- AdminPage.tsx.bak
++++ AdminPage.tsx
+@@ -2,6 +2,7 @@
+ import React, { useState, useEffect } from 'react';
+ import { Product, Category } from '@/types';
+ import { supabase } from '@/lib/supabase';
++import AdminDiagnostics from '../components/AdminPage.diagnostics';
+ import { Plus, Edit, Trash2, Upload, Save, X, Eye, Check, Download, ChevronDown, FileInput, Table, Tag } from 'lucide-react';
+ 
+ const AdminPage: React.FC = () => {
+@@ -1310,6 +1311,15 @@
+             </div>
+           </div>
+         )}
++        
++        {/* 诊断组件 */}
++        {isAuthenticated && (
++          <div className="mt-8">
++            <h2 className="text-2xl font-bold mb-4">系统诊断</h2>
++            <AdminDiagnostics />
++          </div>
++        )}
++        
+       </div>
+     </div>
+   );
